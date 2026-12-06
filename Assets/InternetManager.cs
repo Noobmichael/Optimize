@@ -6,6 +6,7 @@ public class InternetManager : MonoBehaviour
 {
         public GameObject JunkCleanerWebSite;
         public GameObject freeramSite;
+        public GameObject articleSite;
 
         public void ToggleJunkCleanerWebsite()
         {
@@ -15,5 +16,10 @@ public class InternetManager : MonoBehaviour
         public void ToggleFreeRamSite()
         {
             freeramSite.SetActive(!freeramSite.activeSelf);
+        }   
+
+        public void ToggleArticleSite()
+        {
+            articleSite.SetActive(!articleSite.activeSelf);
         }   
 }
