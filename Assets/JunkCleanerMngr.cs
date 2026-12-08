@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.UI;
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.Rendering.UI;
-using UnityEngine.UI;
 
 public class JunkCleanerMngr : MonoBehaviour
 {
@@ -21,6 +20,7 @@ public class JunkCleanerMngr : MonoBehaviour
     private IEnumerator CleanJunk()
     {
         cleaningUI.SetActive(true);
+        cleanBtn.interactable = false;
         float progress = 0f;
         while (progress < 1f)
         {
@@ -29,7 +29,6 @@ public class JunkCleanerMngr : MonoBehaviour
             yield return null;
         }
         cleaningUI.SetActive(false);
-        cleanBtn.interactable = false;
         performanceManager.RAMScore += 2;
     }
 

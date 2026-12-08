@@ -53,7 +53,7 @@ public class VirusManager : MonoBehaviour
 
     public IEnumerator ResetCycle()
     {
-        if (virusCount < 50)
+        if (virusCount < 100)
         {
             yield return new WaitForSeconds(10f);
             canVirus = true;
