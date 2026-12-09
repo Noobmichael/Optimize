@@ -14,6 +14,7 @@ public class PerformanfceManager : MonoBehaviour
     public float GPUScore = 0;
     public float RAMScore = 8;
     public float TotalScore = 11;
+    public static float TotalScoreBetween = 11;
 
     public void RunBenchmark()
     {
@@ -21,6 +22,7 @@ public class PerformanfceManager : MonoBehaviour
         GPUText.text = "GPU : " + GPUScore.ToString();
         RAMText.text = "RAM : " + RAMScore.ToString();
         TotalScore = CPUScore + GPUScore + RAMScore;
+        TotalScoreBetween = CPUScore + GPUScore + RAMScore;
         TotalScoreText.text = "Total Score: " + TotalScore.ToString("F0") + "/100";
         BenchmarkFinishedUI.SetActive(true);
     }

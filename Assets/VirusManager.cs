@@ -13,6 +13,9 @@ public class VirusManager : MonoBehaviour
     public TMPro.TMP_Text antivirusText;
     public UnityEngine.UI.Button antivirusButton;
     public UnityEngine.UI.Button freeRamSiteBtn;
+    public GameObject Ending;
+    public AudioClip music;
+    public AudioSource audioSource;
 
     public void SpawnVirus(Vector3 position)
     {
@@ -37,6 +40,12 @@ public class VirusManager : MonoBehaviour
         {
             SpawnVirus(Vector3.zero);
             yield return new WaitForSeconds(spawnInterval);
+        } 
+
+        if (virusCount >= 49)
+        {
+            audioSource.PlayOneShot(music);
+            Ending.SetActive(true);
         }
     }
 
@@ -45,7 +54,6 @@ public class VirusManager : MonoBehaviour
         if (canVirus) return;
 
         canVirus = true;
-        antivirusButton.interactable = true;
         antivirusText.text = "WARNING: VIRUS DETECTED!";
         antivirusText.color = Color.red;
         StartCoroutine(BeginVirusing());
@@ -53,7 +61,7 @@ public class VirusManager : MonoBehaviour
 
     public IEnumerator ResetCycle()
     {
-        if (virusCount < 100)
+        if (virusCount < 50 )
         {
             yield return new WaitForSeconds(10f);
             canVirus = true;

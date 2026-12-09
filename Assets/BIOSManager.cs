@@ -31,6 +31,7 @@ public class BIOSManager : MonoBehaviour
     public Slider profileSlider;
     public TextMeshProUGUI profileText;
     float previProfile = 1;
+    public GameObject restartPanel;
 
     public void UpdateFreqText()
     {
@@ -67,6 +68,11 @@ public class BIOSManager : MonoBehaviour
         if (cputhingapplied) return;
         performanceManager.CPUScore += CPUFreq * 2;
         cputhingapplied = true;
+    }
+
+    public void ToggleRestartPanel()
+    {
+        restartPanel.SetActive(!restartPanel.activeSelf);
     }
 
     public void RunStabilityTest()

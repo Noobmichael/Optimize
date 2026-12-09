@@ -24,6 +24,9 @@ public class CrashManager : MonoBehaviour
 
     public IEnumerator StartCountdownToCrash()
     {
+
+        if (PerformanfceManager.TotalScoreBetween <= 30)
+        {
         adSrc.PlayOneShot(fansSound);
         yield return new WaitForSeconds(3f);
         adSrc.Stop();
@@ -48,5 +51,6 @@ public class CrashManager : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         musicSource.volume = .9f;
         creditsUI.SetActive(true);
+        }
     }
 }

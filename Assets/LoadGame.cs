@@ -9,7 +9,6 @@ public class LoadGame : MonoBehaviour
 
     public void StartTheGame()
     {
-        if (performanfceManager.TotalScore > 30)
         UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
     }
 }
