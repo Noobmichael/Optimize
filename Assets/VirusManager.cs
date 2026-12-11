@@ -16,6 +16,7 @@ public class VirusManager : MonoBehaviour
     public GameObject Ending;
     public AudioClip music;
     public AudioSource audioSource;
+    public AudioSource musicSource;
 
     public void SpawnVirus(Vector3 position)
     {
@@ -42,8 +43,9 @@ public class VirusManager : MonoBehaviour
             yield return new WaitForSeconds(spawnInterval);
         } 
 
-        if (virusCount >= 49)
+        if (virusCount >= 40)
         {
+            musicSource.Stop();
             audioSource.PlayOneShot(music);
             Ending.SetActive(true);
         }

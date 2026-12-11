@@ -32,6 +32,8 @@ public class BIOSManager : MonoBehaviour
     public TextMeshProUGUI profileText;
     float previProfile = 1;
     public GameObject restartPanel;
+    public bool isInBIOS;
+    public UISoundManager sfxManager;
 
     public void UpdateFreqText()
     {
@@ -88,14 +90,17 @@ public class BIOSManager : MonoBehaviour
     public IEnumerator TurnOnBIOS()
     {
         biosCanvas.SetActive(true);
+        isInBIOS = true;
+        sfxManager.PlayBios();
         yield return new WaitForSeconds(0.01f);
     }
 
     public IEnumerator TurnOffBIOS()
     {
         canvasStartup.SetActive(true);
-        audiosourcv.PlayOneShot(audioClip);
         yield return new WaitForSeconds(2);
+        isInBIOS = false;
+        sfxManager.PlayBios();
         canvasStartup.SetActive(false);
     }
     

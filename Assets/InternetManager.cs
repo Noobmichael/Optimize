@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,6 +34,7 @@ public class InternetManager : MonoBehaviour
 
     public void EnableBIOS()
     {
+        biosBtn.gameObject.SetActive(true);
         biosBtn.interactable = true;
     }
 }
